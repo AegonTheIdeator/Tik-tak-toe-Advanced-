@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIK-TAK-TOE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header>
+        <h1>TIK-TAK-TOE</h1>
+        <p>Challenge the AI or a friend in this sleek strategic showdown!</p>
+    </header>
+    <main>
+        <div class="game-container">
+            <div class="stats-panel">
+                <h2>Statistics</h2>
+                <div class="stat-circle" id="wins-circle">
+                    <span>Wins: <span id="wins">0</span></span>
+                </div>
+                <div class="stat-circle" id="losses-circle">
+                    <span>Losses: <span id="losses">0</span></span>
+                </div>
+                <div class="stat-circle" id="draws-circle">
+                    <span>Draws: <span id="draws">0</span></span>
+                </div>
+                <div class="stat-circle" id="win-rate-circle">
+                    <span>Win Rate: <span id="win-rate">0%</span></span>
+                </div>
+            </div>
+            <div class="game-center">
+                <div class="controls">
+                    <div class="control-group">
+                        <h3>Player Mode</h3>
+                        <div class="control-tiles">
+                            <button class="control-tile active" data-player-mode="single">Single Player</button>
+                            <button class="control-tile" data-player-mode="two">Two Players</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <h3>Board Size</h3>
+                        <div class="control-tiles">
+                            <button class="control-tile active" data-board-size="3">3x3</button>
+                            <button class="control-tile" data-board-size="4">4x4</button>
+                            <button class="control-tile" data-board-size="5">5x5</button>
+                            <button class="control-tile" data-board-size="6">6x6</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <h3>Game Mode</h3>
+                        <div class="control-tiles">
+                            <button class="control-tile active" data-game-mode="classic">Classic</button>
+                            <button class="control-tile" data-game-mode="extended">Extended</button>
+                        </div>
+                    </div>
+                    <div class="control-group difficulty-group">
+                        <h3>AI Difficulty</h3>
+                        <div class="control-tiles">
+                            <button class="control-tile active" data-difficulty="1">Easy</button>
+                            <button class="control-tile" data-difficulty="2">Medium</button>
+                            <button class="control-tile" data-difficulty="3">Hard</button>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="new-game-button">New Game</button>
+                        <button id="undo-button">Undo</button>
+                        <button id="help-button">Help</button>
+                    </div>
+                </div>
+                <div id="status-message">It's X's turn!</div>
+                <div id="board" class="board"></div>
+            </div>
+            <div class="history-panel">
+                <h2>Game History</h2>
+                <ul id="game-history"></ul>
+            </div>
+        </div>
+        <div id="help-content" class="hidden">
+            <h2>How to Play</h2>
+            <p><strong>Classic Mode:</strong> Place X or O to get three in a row. Game ends with a win or draw when the board is full.</p>
+            <p><strong>Extended Mode:</strong> Place up to 4 pieces, then shift your earliest piece to an empty cell. Win with three in a row!</p>
+            <p><strong>AI Difficulty:</strong> Easy (random), Medium (strategic), Hard (unbeatable).</p>
+            <p><strong>Undo:</strong> Undo your last move in two-player mode or before AI moves in single-player mode.</p>
+            <button id="close-help-button">Close</button>
+        </div>
+    </main>
+    <audio id="place-sound" src="place.mp3"></audio>
+    <audio id="shift-sound" src="shift.mp3"></audio>
+    <audio id="win-sound" src="win.mp3"></audio>
+    <audio id="draw-sound" src="draw.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
